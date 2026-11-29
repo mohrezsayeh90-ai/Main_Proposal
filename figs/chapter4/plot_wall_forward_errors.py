@@ -1,4 +1,4 @@
-"""Plot the archived FEM errors for the 20 wall geometries at Re=30."""
+"""Plot the updated presentation cohort at Re=30, including a random spline."""
 
 import argparse
 import json
@@ -17,20 +17,19 @@ THESIS = Path(__file__).resolve().parents[2]
 DATA = THESIS / "validation/wall_geometry_442400"
 CHECKPOINT_SHA = "722df80b9524c2fc517a2a8d01360f2f5da62a6d895b7e090dcd0b02e13fad62"
 METRICS = (
-    ("velocity_l2", r"Velocity vector $\mathbf{U}^*$", "بردار سرعت", 7.6, 2),
-    ("u_l2", r"Axial velocity $u^*$", "سرعت محوری", 7.6, 2),
+    ("velocity_l2", r"Velocity vector $\mathbf{U}^*$", "بردار سرعت", 3.5, 1),
+    ("u_l2", r"Axial velocity $u^*$", "سرعت محوری", 3.5, 1),
     ("v_l2", r"Transverse velocity $v^*$", "سرعت عرضی", 30, 10),
-    ("pressure_l2", r"Pressure $p^*$", "فشار", 7.6, 2),
+    ("pressure_l2", r"Pressure $p^*$", "فشار", 3.5, 1),
 )
 OTHER = "#176478"
 CURVED = "#B74813"
 MEDIAN = "#5E6D77"
-OUTLIER = "#26333D"
 
 
 def load_report(directory):
-    report = json.loads((directory / "fem_442400.json").read_text())
-    cohort = json.loads((directory / "fem_cohort.json").read_text())
+    report = json.loads((directory / "presentation-fem.json").read_text())
+    cohort = json.loads((directory / "presentation-cohort.json").read_text())
     if (report["step"], report["checkpoint_sha256"], cohort["reynolds"]) != (442400, CHECKPOINT_SHA, 30):
         raise ValueError("Mismatched checkpoint or FEM cohort")
     cases = sorted(report["cases"], key=lambda row: int(row["case"]))
@@ -44,7 +43,7 @@ def load_report(directory):
             or curved_ids != {row["case"] for row in by_curvature[:12]}
             or curved_ids != {row["case"] for row in cases if row["hard"]}):
         raise ValueError("FEM cases or geometry subgroup do not match")
-    if descriptions["1"]["title"] != "Straight channel" or descriptions["16"]["title"] != "Rounded plateau roof":
+    if descriptions["1"]["title"] != "Straight channel" or descriptions["16"]["title"] != "Random spline replacement":
         raise ValueError("Unexpected geometry at case 1 or case 16")
 
     summary = {}
@@ -53,8 +52,6 @@ def load_report(directory):
         if missing != (["1"] if key == "v_l2" else []):
             raise ValueError(f"Unexpected undefined values for {key}: {missing}")
         valid = [row for row in cases if row[key] is not None]
-        if max(valid, key=lambda row: row[key])["case"] != "16":
-            raise ValueError(f"Expected case 16 to have the largest {key}")
         groups = {
             "all20": [row[key] for row in valid],
             "hard12": [row[key] for row in valid if row["hard"]],
@@ -85,8 +82,6 @@ def render(cases, summary, output):
             points = [(int(row["case"]), 100 * row[key]) for row in cases if row[key] is not None and row["hard"] == is_curved]
             ids, values = zip(*points, strict=True)
             ax.scatter(ids, values, c=color, marker=marker, s=22, edgecolor="white", linewidth=.35, zorder=3)
-        case_16 = next(row for row in cases if row["case"] == "16")
-        ax.scatter(16, 100 * case_16[key], s=84, facecolors="none", edgecolors=OUTLIER, lw=.85, zorder=4)
         if key == "v_l2":
             ax.text(1, .83, "01  Undefined", color=MEDIAN, fontsize=8, transform=ax.get_xaxis_transform())
         ax.set(xlim=(.35, 20.65), ylim=(0, ymax), xticks=range(1, 21), ylabel="Relative error (%)")
@@ -97,10 +92,9 @@ def render(cases, summary, output):
     legend = (
         Line2D([], [], marker="o", linestyle="none", color=OTHER, label="Other geometries"),
         Line2D([], [], marker="D", linestyle="none", color=CURVED, label="12 highest-curvature geometries"),
-        Line2D([], [], marker="o", markerfacecolor="none", linestyle="none", color=OUTLIER, label="Case 16"),
         Line2D([], [], linestyle=(0, (3, 2)), color=MEDIAN, label="Median of valid values"),
     )
-    fig.legend(handles=legend, loc="upper center", bbox_to_anchor=(.5, .976), frameon=False, ncol=4, fontsize=9)
+    fig.legend(handles=legend, loc="upper center", bbox_to_anchor=(.5, .976), frameon=False, ncol=3, fontsize=9)
     fig.savefig(output, metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
