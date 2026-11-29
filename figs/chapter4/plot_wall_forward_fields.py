@@ -1,4 +1,4 @@
-"""Render five wall geometries and their verified step-442400 comparisons."""
+"""Render six wall geometries and their verified step-442400 comparisons."""
 
 import argparse
 import json
@@ -18,11 +18,12 @@ from scipy.interpolate import PPoly
 FIGS = Path(__file__).resolve().parent
 DATA = FIGS.parents[1] / "validation/wall_geometry_442400"
 CASES = {
-    "03": "Symmetric constriction",
-    "04": "Symmetric expansion",
-    "06": "Upper-wall bump",
-    "11": "Staggered bumps",
-    "18": "Stepped S-bend",
+    "04": "Expansion",
+    "07": "Centerline bend",
+    "08": "S-bend",
+    "11": "Staggered walls",
+    "12": "Triple constriction",
+    "19": "Irregular walls",
 }
 WALL_COLOR = "#263944"
 
@@ -62,7 +63,7 @@ def channel_axes(ax, wall_lines):
     x, b, h = wall_lines
     ax.plot(x, b, color=WALL_COLOR, lw=.75)
     ax.plot(x, h, color=WALL_COLOR, lw=.75)
-    ax.set(xlim=(0, 5), ylim=(-.21, 1.21), aspect="equal")
+    ax.set(xlim=(0, 5), ylim=(-.35, 1.35), aspect="equal")
     ax.spines[["top", "right"]].set_visible(False)
     ax.spines[["bottom", "left"]].set_color("#9CAEB7")
     ax.tick_params(length=2, pad=2)
@@ -76,9 +77,9 @@ def save(fig, path):
 
 
 def plot_shapes(data, output):
-    fig = plt.figure(figsize=(8.8, 3.12))
+    fig = plt.figure(figsize=(8.8, 3.55))
     grid = fig.add_gridspec(2, 6, left=.067, right=.982, top=.87, bottom=.18, wspace=.56, hspace=.71)
-    slots = (grid[0, :2], grid[0, 2:4], grid[0, 4:], grid[1, 1:3], grid[1, 3:5])
+    slots = (grid[0, :2], grid[0, 2:4], grid[0, 4:], grid[1, :2], grid[1, 2:4], grid[1, 4:])
     x = np.linspace(0, 5, 401)
     for (case, (coeff, *_)), slot in zip(data.items(), slots, strict=True):
         ax = fig.add_subplot(slot)
@@ -86,7 +87,7 @@ def plot_shapes(data, output):
         ax.fill_between(x, b, h, color="#D9EDF0", linewidth=0)
         ax.axhline(.5, color="#9DB7BE", lw=.55, ls=(0, (2, 3)), zorder=0)
         channel_axes(ax, (x, b, h))
-        ax.set_title(f"{case}  {CASES[case]}", fontsize=9.5, loc="left", pad=5)
+        ax.set_title(CASES[case], fontsize=9.5, loc="left", pad=5)
     fig.supxlabel(r"Axial coordinate $x^*$", fontsize=10, y=.045)
     fig.supylabel(r"Transverse coordinate $y^*$", fontsize=10, x=.003)
     save(fig, output / "wall-forward-selected-geometries.pdf")
@@ -111,8 +112,8 @@ def plot_field(data, component, symbol, field_name, palette, output):
     extent = max(np.max(np.abs(case[4][:, component])) for case in data.values())
     signed = Normalize(-extent, extent)
 
-    fig, axes = plt.subplots(5, 3, figsize=(9.6, 6.0))
-    fig.subplots_adjust(left=.102, right=.989, top=.885, bottom=.195, wspace=.14, hspace=.43)
+    fig, axes = plt.subplots(len(data), 3, figsize=(9.6, 6.6))
+    fig.subplots_adjust(left=.155, right=.989, top=.885, bottom=.195, wspace=.14, hspace=.43)
     fig.suptitle(field_name, x=.53, y=.985, fontsize=14, weight="semibold")
     outline_x = np.linspace(0, 5, 401)
     for i, (case, (coeff, xy, fem, prediction, difference)) in enumerate(data.items()):
@@ -127,11 +128,11 @@ def plot_field(data, component, symbol, field_name, palette, output):
             if i == 0:
                 ax.set_title(("FEM reference", "DeepONet", "DeepONet − FEM")[j], fontsize=11, pad=7)
             if j == 0:
-                ax.text(-.22, .5, case, transform=ax.transAxes, ha="center", va="center",
-                        fontsize=10, color=WALL_COLOR, weight="semibold")
+                ax.text(-.37, .5, CASES[case].replace(" ", "\n"), transform=ax.transAxes, ha="center", va="center",
+                        fontsize=8.5, color=WALL_COLOR)
             else:
                 ax.tick_params(left=False, labelleft=False)
-            ax.tick_params(bottom=i == 4, labelbottom=i == 4)
+            ax.tick_params(bottom=i == len(data) - 1, labelbottom=i == len(data) - 1)
     fig.text(.019, .56, r"$y^*$", fontsize=11, ha="center", rotation=90)
     fig.text(.547, .135, r"$x^*$", fontsize=11, ha="center")
     for left, name, norm, cmap in [

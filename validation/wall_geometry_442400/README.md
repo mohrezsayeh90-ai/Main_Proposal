@@ -22,28 +22,29 @@ python figs/chapter4/plot_wall_forward_errors.py
 اسکریپت از Matplotlib استفاده می‌کند و شمار موارد، میانه‌ها و بیشینه‌ها را با گزارش آرشیوی تطبیق می‌دهد.
 [شکل خطاها](../../figs/chapter4/wall-forward-errors-442400.pdf) · [داده‌های طراحی معکوس ۱۵ هدفه](../flow_refresh_314000/wall/)
 
-## مقایسهٔ تصویری پنج هندسه
+## مقایسهٔ تصویری شش هندسه
 
-هندسه‌های ۰۳، ۰۴، ۰۶، ۱۱ و ۱۸ برای تنوع شکل و خطای کم انتخاب شدند.
-پیش‌بینی‌ها با وزن گام ۴۴۲٬۴۰۰ در رینولدز ۳۰ و روی همان نقاط مرجع دوباره محاسبه شدند.
-هر چهار خطای نسبی وزن‌دار این پنج مورد با مقادیر آرشیوی تطبیق یافت.
+هندسه‌های آرشیوی ۰۴، ۰۷، ۰۸، ۱۱، ۱۲ و ۱۹ در شکل‌ها با نام هندسه نمایش داده می‌شوند.
+پیش‌بینی‌ها با همان وزن گام ۴۴۲٬۴۰۰ و در رینولدز ۳۰ روی نقاط مرجع محاسبه شدند.
 شناسهٔ هندسه از ضرایب اسپلاین با گزارش مجموعه تطبیق داده شد.
-پروندهٔ [آرایه‌های مقایسه](selected-fields.npz) برای هر هندسه مختصات، وزن‌ها، میدان مرجع و میدان پیش‌بینی‌شده و ضرایب اسپلاین را نگه می‌دارد.
-در این فایل پیشوند هر کلید، شمارهٔ هندسه با دو رقم است.
+هر چهار خطای نسبی وزن‌دار با مقادیر گزارش اصلی تطبیق یافت.
+فایل [آرایه‌های مقایسه](selected-fields.npz) شامل ضرایب هندسه، مختصات، وزن‌ها، مرجع و پیش‌بینی است.
+پیشوند کلیدها، شناسهٔ دو رقمی هندسه در آرشیو است.
 
-مسیرهای مرجع مطابق `population` در [تعریف مجموعهٔ اصلی](https://github.com/mohrezsayeh90-ai/Wall_deeponet_changeable/blob/8b0e1f8ffdf54e2915ec107cc5593955ab6ebaa4/reports/adam_next50k_comparison/selection.json) هستند.
+مسیر مرجع‌ها از population در reports/adam_next50k_comparison/selection.json نسخهٔ پژوهشی گرفته شد.
 
 | هندسه | مسیر مرجع در نسخهٔ پژوهشی |
 | --- | --- |
-| ۰۳ | `reports/channel_chain_15/03_moderate_constriction/fields.npz` |
-| ۰۴ | `reports/channel_chain_15/04_expansion/fields.npz` |
-| ۰۶ | `reports/channel_chain_15/06_top_bump/fields.npz` |
-| ۱۱ | `reports/channel_chain_15/11_staggered_walls/fields.npz` |
-| ۱۸ | `reports/random_channel_chain_5/03_stepped_s_bend/fields.npz` |
+| انبساط | `reports/channel_chain_15/04_expansion/fields.npz` |
+| خم خط میانی | `reports/channel_chain_15/07_centerline_bend/fields.npz` |
+| خم S | `reports/channel_chain_15/08_s_bend/fields.npz` |
+| دیواره‌های جابه‌جا | `reports/channel_chain_15/11_staggered_walls/fields.npz` |
+| تنگ‌شدگی سه‌گانه | `reports/channel_chain_15/12_triple_constriction/fields.npz` |
+| دیواره‌های نامنظم | `reports/random_channel_chain_5/04_random_spline/fields.npz` |
 
-نقشه‌ها با درون‌یابی خطی روی مثلث‌بندی مختصات مرجع ساخته و روی دامنهٔ فیزیکی رسم شده‌اند.
-اختلاف و خطای کلی از پیش‌بینی و مرجع در نقاط اصلی محاسبه شدند.
-برای بازتولید چهار شکل از ریشهٔ مخزن دستور زیر را با NumPy، SciPy و Matplotlib اجرا کنید.
+نقشه‌ها با درون‌یابی خطی روی مثلث‌بندی مختصات مرجع و با نسبت واقعی ابعاد رسم شدند.
+خطاهای جدول از مقادیر اصلی نقاط ارزیابی محاسبه شدند.
+برای بازتولید چهار شکل با NumPy، SciPy و Matplotlib از ریشهٔ مخزن اجرا کنید.
 
 ```sh
 python figs/chapter4/plot_wall_forward_fields.py
