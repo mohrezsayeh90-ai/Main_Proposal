@@ -509,12 +509,91 @@ $12$ & تحریک با اختلاف فاز & $-0.25$ & $-1.50$ & $2.40$ & $0.957
 \end{equation}
 برای بردار سرعت، قدرمطلق با نرم اقلیدسی جایگزین می‌شود.
 در ارزیابی، مخرج کسر باید بزرگ‌تر از $10^{-12}$ باشد.
-جدول~\ref{tab:results-wall-forward} میانه و بیشینهٔ خطاها را گزارش می‌کند.
+
+برای نمایش پاسخ عملگر، پنج هندسه با شکل‌های متفاوت و خطای کم انتخاب شدند.
+شکل~\ref{fig:results-wall-selected-geometries} مرزهای واقعی هر نمونه را در دستگاه بی‌بعد نشان می‌دهد.
+در همهٔ نمونه‌ها، پروفایل ورودی سهموی و عدد رینولدز $30$ بود.
+نوع شرایط مرزی برای هر پنج هندسه یکسان بود.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.99\linewidth]{figs/chapter4/wall-forward-selected-geometries.pdf}
+\caption{شکل دیواره‌های پنج کانال منتخب. مقیاس هندسی محورها در هر پنج پنل یکسان است.}
+\label{fig:results-wall-selected-geometries}
+\end{figure}
+
+\clearpage
+جدول~\ref{tab:results-wall-selected-fields} خطاهای همان پنج هندسه را در مقایسه با اجزای محدود گزارش می‌کند.
+این شماره‌ها در شکل‌های میدان نیز به‌کار رفته‌اند.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{خطای نسبی وزن‌دار میدان‌ها در پنج هندسهٔ منتخب برحسب درصد.}
+\label{tab:results-wall-selected-fields}
+\begin{tabular}{@{}clrrrr@{}}
+\hline
+شناسه & هندسه & بردار سرعت & سرعت محوری & سرعت عرضی & فشار \\
+\hline
+$03$ & تنگ‌شدگی متقارن & $0.302$ & $0.295$ & $2.035$ & $0.821$ \\
+$04$ & انبساط متقارن & $0.343$ & $0.316$ & $4.390$ & $0.969$ \\
+$06$ & برآمدگی دیوارهٔ بالا & $0.599$ & $0.531$ & $3.816$ & $0.274$ \\
+$11$ & برآمدگی‌های جابه‌جا روی دو دیواره & $0.868$ & $0.783$ & $4.940$ & $1.079$ \\
+$18$ & خم پله‌ای \lr{S}‌شکل & $0.315$ & $0.299$ & $3.283$ & $0.641$ \\
+\hline
+\end{tabular}
+\end{table}
+
+شکل‌های~\ref{fig:results-wall-selected-u} تا~\ref{fig:results-wall-selected-p} سرعت محوری، سرعت عرضی و فشار را نشان می‌دهند.
+در هر ردیف، مرجع، پیش‌بینی و اختلاف علامت‌دار کنار هم آمده‌اند.
+اختلاف با تفریق مرجع از پیش‌بینی محاسبه شد.
+برای هر کمیت، مقیاس رنگ میدان در تمام نمونه‌ها مشترک است.
+مقیاس رنگ اختلاف نیز میان نمونه‌ها مشترک و حول صفر متقارن است.
+نقشه‌ها با درون‌یابی نقاط ارزیابی رسم شدند.
+خطاهای جدول مستقیماً از مقادیر همان نقاط محاسبه شدند.
+
+برای نمونه، در مقطع $x^*\simeq2.58$ بیشینهٔ نمونه‌برداری‌شدهٔ سرعت محوری در تنگ‌شدگی بیشتر است.
+برای هندسهٔ ۰۳، بیشینهٔ پیش‌بینی و مرجع به‌ترتیب $1.986$ و $1.984$ بودند.
+این مقادیر در هندسهٔ منبسط ۰۴ به $1.259$ و $1.254$ رسیدند.
+در پنج نمونهٔ منتخب، خطای بردار سرعت بین $0.302\%$ و $0.868\%$ بود.
+خطای فشار نیز بین $0.274\%$ و $1.079\%$ بود.
+بنابراین یک مجموعه وزن، پاسخ میدان را به چند نوع تغییر هندسه بازنمایی کرد.
+
+\begin{landscape}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.99\linewidth]{figs/chapter4/wall-forward-selected-u.pdf}
+\caption{سرعت محوری بی‌بعد در پنج هندسهٔ منتخب. ستون‌ها مرجع اجزای محدود، پیش‌بینی و اختلاف را نشان می‌دهند.}
+\label{fig:results-wall-selected-u}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.99\linewidth]{figs/chapter4/wall-forward-selected-v.pdf}
+\caption{سرعت عرضی بی‌بعد در پنج هندسهٔ منتخب. مقیاس رنگ میدان و اختلاف برای هر پنج نمونه مشترک است.}
+\label{fig:results-wall-selected-v}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.99\linewidth]{figs/chapter4/wall-forward-selected-p.pdf}
+\caption{فشار بی‌بعد در پنج هندسهٔ منتخب. ستون اختلاف، پیش‌بینی منهای مرجع اجزای محدود را نشان می‌دهد.}
+\label{fig:results-wall-selected-p}
+\end{figure}
+\end{landscape}
+
+
+
+در ارزیابی کل مجموعه، جدول~\ref{tab:results-wall-forward} میانه و بیشینهٔ خطاها را گزارش می‌کند.
 زیرمجموعهٔ پرانحنا شامل دوازده هندسه است.
 رتبه‌بندی بر مبنای بیشینهٔ قدرمطلق مشتق دوم دیواره‌ها انجام شد.
 اعضای این زیرمجموعه بر اساس هندسه و پیش از مقایسه انتخاب شدند.
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering
 \caption{میانه و بیشینهٔ خطای نسبی میدان‌ها برحسب درصد.}
 \label{tab:results-wall-forward}
@@ -532,10 +611,9 @@ $12$ & تحریک با اختلاف فاز & $-0.25$ & $-1.50$ & $2.40$ & $0.957
 
 شکل~\ref{fig:results-wall-forward-errors} پراکندگی خطاها را نشان می‌دهد.
 
-\clearpage
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=0.98\linewidth]{figs/chapter4/wall-forward-errors-442400.pdf}
+\includegraphics[width=0.96\linewidth]{figs/chapter4/wall-forward-errors-442400.pdf}
 \caption[خطای پیش‌بینی میدان در بیست هندسه نسبت به اجزای محدود.]{خطای پیش‌بینی میدان در بیست هندسه نسبت به اجزای محدود.
 لوزی‌ها هندسه‌های پرانحنا، حلقه هندسهٔ ۱۶ و خط‌چین میانهٔ مقادیر معتبر را نشان می‌دهند.}
 \label{fig:results-wall-forward-errors}
