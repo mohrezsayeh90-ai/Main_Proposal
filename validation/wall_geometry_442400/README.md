@@ -22,9 +22,9 @@ python figs/chapter4/plot_wall_forward_errors.py
 اسکریپت از Matplotlib استفاده می‌کند و شمار موارد، میانه‌ها و بیشینه‌ها را با گزارش آرشیوی تطبیق می‌دهد.
 [شکل خطاها](../../figs/chapter4/wall-forward-errors-442400.pdf) · [داده‌های طراحی معکوس ۱۵ هدفه](../flow_refresh_314000/wall/)
 
-## مقایسهٔ تصویری شش هندسه
+## مقایسهٔ تصویری پنج هندسهٔ نامنظم
 
-هندسه‌های آرشیوی ۰۴، ۰۷، ۰۸، ۱۱، ۱۲ و ۱۹ در شکل‌ها با نام هندسه نمایش داده می‌شوند.
+هندسه‌های آرشیوی ۱۴، ۱۵، ۱۷، ۱۹ و ۲۰ با نام توصیفی در شکل‌ها آمده‌اند.
 پیش‌بینی‌ها با همان وزن گام ۴۴۲٬۴۰۰ و در رینولدز ۳۰ روی نقاط مرجع محاسبه شدند.
 شناسهٔ هندسه از ضرایب اسپلاین با گزارش مجموعه تطبیق داده شد.
 هر چهار خطای نسبی وزن‌دار با مقادیر گزارش اصلی تطبیق یافت.
@@ -35,12 +35,11 @@ python figs/chapter4/plot_wall_forward_errors.py
 
 | هندسه | مسیر مرجع در نسخهٔ پژوهشی |
 | --- | --- |
-| انبساط | `reports/channel_chain_15/04_expansion/fields.npz` |
-| خم خط میانی | `reports/channel_chain_15/07_centerline_bend/fields.npz` |
-| خم S | `reports/channel_chain_15/08_s_bend/fields.npz` |
-| دیواره‌های جابه‌جا | `reports/channel_chain_15/11_staggered_walls/fields.npz` |
-| تنگ‌شدگی سه‌گانه | `reports/channel_chain_15/12_triple_constriction/fields.npz` |
-| دیواره‌های نامنظم | `reports/random_channel_chain_5/04_random_spline/fields.npz` |
+| موج‌های نامتقارن | `reports/channel_chain_15/14_oscillating_walls/fields.npz` |
+| دیواره‌های چندمقیاسی | `reports/channel_chain_15/15_mixed_independent/fields.npz` |
+| طول‌موج متغیر | `reports/random_channel_chain_5/02_chirped_wave/fields.npz` |
+| اسپلاین نامنظم | `reports/random_channel_chain_5/04_random_spline/fields.npz` |
+| فوریهٔ نامنظم | `reports/random_channel_chain_5/05_random_fourier/fields.npz` |
 
 نقشه‌ها با درون‌یابی خطی روی مثلث‌بندی مختصات مرجع و با نسبت واقعی ابعاد رسم شدند.
 خطاهای جدول از مقادیر اصلی نقاط ارزیابی محاسبه شدند.

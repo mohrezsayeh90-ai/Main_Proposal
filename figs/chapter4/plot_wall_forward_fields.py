@@ -1,4 +1,4 @@
-"""Render six wall geometries and their verified step-442400 comparisons."""
+"""Render five irregular wall geometries and their verified step-442400 comparisons."""
 
 import argparse
 import json
@@ -18,12 +18,11 @@ from scipy.interpolate import PPoly
 FIGS = Path(__file__).resolve().parent
 DATA = FIGS.parents[1] / "validation/wall_geometry_442400"
 CASES = {
-    "04": "Expansion",
-    "07": "Centerline bend",
-    "08": "S-bend",
-    "11": "Staggered walls",
-    "12": "Triple constriction",
-    "19": "Irregular walls",
+    "14": "Asymmetric waves",
+    "15": "Multiscale walls",
+    "17": "Variable wavelength",
+    "19": "Irregular splines",
+    "20": "Irregular Fourier walls",
 }
 WALL_COLOR = "#263944"
 
@@ -79,7 +78,7 @@ def save(fig, path):
 def plot_shapes(data, output):
     fig = plt.figure(figsize=(8.8, 3.55))
     grid = fig.add_gridspec(2, 6, left=.067, right=.982, top=.87, bottom=.18, wspace=.56, hspace=.71)
-    slots = (grid[0, :2], grid[0, 2:4], grid[0, 4:], grid[1, :2], grid[1, 2:4], grid[1, 4:])
+    slots = (grid[0, :2], grid[0, 2:4], grid[0, 4:], grid[1, 1:3], grid[1, 3:5])
     x = np.linspace(0, 5, 401)
     for (case, (coeff, *_)), slot in zip(data.items(), slots, strict=True):
         ax = fig.add_subplot(slot)
@@ -112,7 +111,7 @@ def plot_field(data, component, symbol, field_name, palette, output):
     extent = max(np.max(np.abs(case[4][:, component])) for case in data.values())
     signed = Normalize(-extent, extent)
 
-    fig, axes = plt.subplots(len(data), 3, figsize=(9.6, 6.6))
+    fig, axes = plt.subplots(len(data), 3, figsize=(9.6, 6.0))
     fig.subplots_adjust(left=.155, right=.989, top=.885, bottom=.195, wspace=.14, hspace=.43)
     fig.suptitle(field_name, x=.53, y=.985, fontsize=14, weight="semibold")
     outline_x = np.linspace(0, 5, 401)
